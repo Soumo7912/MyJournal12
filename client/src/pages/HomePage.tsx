@@ -37,11 +37,6 @@ export default function HomePage() {
   const userName = "Sarah"; //todo: remove mock functionality
   const today = format(new Date(), "EEEE, MMMM d, yyyy");
 
-  const handleQuickEntry = () => {
-    console.log("Quick entry with mood:", quickMood);
-    //todo: remove mock functionality - navigate to new entry with pre-selected mood
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-12">
@@ -57,23 +52,13 @@ export default function HomePage() {
             How are you feeling today?
           </h3>
           <MoodSelector value={quickMood} onChange={setQuickMood} size="lg" />
-          <div className="mt-8 flex gap-3">
+          <div className="mt-8">
             <Link href="/new-entry">
               <Button size="lg" className="gap-2" data-testid="button-new-entry">
                 <Plus className="w-5 h-5" />
                 New Entry
               </Button>
             </Link>
-            {quickMood && (
-              <Button
-                size="lg"
-                variant="outline"
-                onClick={handleQuickEntry}
-                data-testid="button-quick-entry"
-              >
-                Quick Entry
-              </Button>
-            )}
           </div>
         </Card>
 
