@@ -22,7 +22,15 @@ export default function EntryCard({
   className,
 }: EntryCardProps) {
   const moodEmoji = MOODS.find((m) => m.value === mood)?.emoji || "😊";
-  const excerpt = content.length > 120 ? content.slice(0, 120) + "..." : content;
+  
+  const stripHtml = (html: string) => {
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || "";
+  };
+  
+  const plainText = stripHtml(content);
+  const excerpt = plainText.length > 120 ? plainText.slice(0, 120) + "..." : plainText;
 
   return (
     <Card

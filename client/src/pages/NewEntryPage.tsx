@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import MoodSelector, { type MoodValue } from "@/components/MoodSelector";
+import RichTextEditor from "@/components/RichTextEditor";
 import { ChevronLeft, Save, X } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
@@ -37,7 +37,8 @@ export default function NewEntryPage() {
   };
 
   const handleDiscard = () => {
-    if (title || content) {
+    const hasContent = title.trim() || content.replace(/<[^>]*>/g, '').trim();
+    if (hasContent) {
       const confirmed = window.confirm(
         "Are you sure you want to discard this entry?"
       );
@@ -95,12 +96,10 @@ export default function NewEntryPage() {
             <Label className="text-sm font-semibold uppercase tracking-wide text-foreground">
               Your thoughts
             </Label>
-            <Textarea
-              placeholder="Write your thoughts here..."
+            <RichTextEditor
               value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="min-h-[400px] text-base leading-loose resize-none border-0 px-0 focus-visible:ring-0 placeholder:text-muted-foreground/50"
-              data-testid="input-content"
+              onChange={setContent}
+              placeholder="Write your thoughts here..."
             />
           </div>
         </div>
